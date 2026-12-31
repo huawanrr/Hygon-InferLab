@@ -1,6 +1,6 @@
 # 一条工具调用怎样经过八张卡
 
-[项目首页](../README.md) · [客户端接入](../STACK_RUN.md) · [八卡验收](../STACK_RESULTS.md) · [离线复核](verification.md)
+[项目首页](../README.md) · [仓库与源码](repository.md) · [客户端接入](../STACK_RUN.md) · [八卡验收](../STACK_RESULTS.md) · [离线复核](verification.md)
 
 用户问「73 号工单现在是什么状态？」模型先请求调用 `lookup_ticket(73)`。客户端查询工单系统，把结果交还给模型，模型才回答 `COBALT27`。**一次问答经过了两次模型请求**，第二次仍然携带完整对话。下面沿着[这两轮实测记录](../evidence/live01.json)看系统如何避免重复计算。
 

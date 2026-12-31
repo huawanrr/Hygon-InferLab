@@ -2,7 +2,7 @@
 
 **面向多轮 Agent 对话的海光八卡推理服务。** Qwen4-35B-A3B 运行在一台配备 8 张 BW1000 的服务器上。四张卡并行读长提示，另外四张卡生成工具调用和最终回复。工具返回后，服务可以复用显存里的计算结果，也能从同机主存恢复会话前缀。
 
-[新增特性](#新增特性) · [请求详解](docs/architecture.md) · [部署](STACK_RUN.md) · [验收](STACK_RESULTS.md) · [实验](docs/experiments.md) · [复核](docs/verification.md)
+[仓库结构](#仓库结构) · [新增特性](#新增特性) · [请求详解](docs/architecture.md) · [部署](STACK_RUN.md) · [验收](STACK_RESULTS.md) · [实验](docs/experiments.md) · [复核](docs/verification.md)
 
 ## 八卡框架图
 
@@ -40,23 +40,53 @@
 
 工单示例来自 [live01 的四条非流式请求](evidence/live01.json)。模型发出真实工具调用，由客户端模拟工单系统。表中各有一次续轮观测，计时到完整回复返回，不能用来估算首字分位数或普遍加速比。
 
+## 仓库结构
+
+跟着[示例客户端](examples/stack_agent.py)读一次工具调用，从图的左上角开始。只想复核已有结果，可以直接跳到[离线回放](#不用显卡也能复核)。
+
+![代码框架。客户端把工具结果发给网关，账本选择副本，策略模块初筛。引擎核验缓存后按负载和前缀状态决定如何交接。](docs/assets/repository.svg)
+
+```text
+Hygon-InferLab/
+├── examples/        客户端与离线回放
+├── serving/         八卡服务
+│   ├── engine.py    启动两池和网关
+│   ├── gateway.py   接入与响应
+│   ├── policy.py    路由与交接
+│   └── tests/       服务验收
+├── control_plane/   负载与旁路条件
+├── vllm_patches/    传输与引擎适配
+├── evidence/        请求与回放数据
+├── results/agent/   八卡验收记录
+├── benchmarks/      生成负载与复算
+├── tests/           回归测试
+├── four/            早期四卡实验
+├── eight/           八卡消融与分析
+├── scripts/         实验与硬件探针
+└── docs/            架构与源码导读
+```
+
+当前服务从 [serving/engine.py](serving/engine.py) 启动。[scripts/deploy/](scripts/deploy/) 里保留了早期实验的部署脚本。要定位某一项功能，可以看[源码导读](docs/repository.md)，里面把每项功能对应的实现、测试和实测记录放在一起。
+
 ## 不用显卡也能复核
 
-在仓库根目录用 Python 3.10 以上版本运行。以下命令只读取仓库内的记录，使用标准库，既不下载模型，也不连接推理服务。
+准备好 Git 和 Python 3.10 或更高版本。克隆后，两条 Python 命令只用标准库读取仓库内的记录，无需下载模型或连接推理服务。
 
 ```bash
+git clone https://github.com/huawanrr/Hygon-InferLab.git
+cd Hygon-InferLab
 python examples/replay.py
 python -m benchmarks.trace_replayer.history
 ```
 
-第一条命令按请求 ID 核对客户端和引擎记录，检查显存页、快照读写、回收与 MTP 计数。可以在输出中找到这两行。
+第一个 Python 脚本按请求 ID 核对客户端和引擎记录，检查显存页、快照读写、回收与 MTP 计数。可以在输出中找到这两行。
 
 ```text
 active -> guarded-ppd -> COBALT27
 park   -> mooncake-restore -> COBALT27
 ```
 
-第二条命令从逐请求时间[重算历史指标](benchmarks/trace_replayer/history.py)，覆盖 10 组长回放和两组短压测。
+第二个脚本从逐请求时间[重算历史指标](benchmarks/trace_replayer/history.py)，覆盖 10 组长回放和两组短压测。
 
 ## 在八卡节点运行
 
@@ -86,16 +116,5 @@ python -B examples/stack_agent.py --park
 - **当前服务**　[stack04 验收](results/agent/stack04/verified.json)通过 35 条正常网关请求，包含 18 条 Agent 用例。另有 3 条直连对照和 4 项故障注入。用例包含工具调用、思考、停止串、流式输出、结构化约束、采样和续轮。[故障注入记录](results/agent/stack04/abort.json)覆盖参数非法、D 拒绝、预留丢失与客户端断开。
 - **历史性能实验**　同一批 8 个会话、282 轮输入中，双 TP4 与异构 B1 的达标吞吐分别为 **19.071 和 45.708 token/s**。B1 的全量首字 P95 也从 29.063 秒升至 34.422 秒。该实验使用 P 先出首字的旧链路，[实验报告](docs/experiments.md)说明了它和当前版本的差异。
 - **使用边界**　现有证据覆盖受控单机、功能验收与小规模故障注入。当前四项集成配置尚未完成高并发长稳、跨主机容灾或跨并行策略的逐 token 数值等价验证。
-
-## 从哪里读代码
-
-|想了解的问题|入口|
-|---|---|
-|网关如何接收请求、选择副本和释放预留|[gateway.py](serving/gateway.py) · [ledger.py](serving/ledger.py) · [policy.py](serving/policy.py)|
-|D 怎么确认显存里真的还有这段历史|[stack_scheduler.py](serving/stack_scheduler.py) · [reuse.py](serving/reuse.py) · [retention.py](serving/retention.py)|
-|P/D 如何传状态，休眠后怎样恢复|[stack_connector.py](serving/stack_connector.py) · [bridge_async.py](vllm_patches/bridge_async.py) · [tier.py](vllm_patches/tier.py)|
-|MTP 怎样避免复用不完整的草稿页|[mtp_pages.py](vllm_patches/mtp_pages.py) · [mtp_join.py](vllm_patches/mtp_join.py)|
-|怎样检查运行环境和版本适配|[branch.py](serving/branch.py) · [readiness.py](serving/readiness.py) · [服务测试](serving/tests/)|
-|怎样重做实验或检查历史取舍|[实验目录说明](docs/experiments.md) · [指标代码](eight/audit.py) · [回归测试](tests/)|
 
 仓库保留源码、合成工作负载、筛选过的事件和指标。模型、厂商镜像、第三方安装包、登录凭证与原始进程日志均由运行方自行管理。

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="524" viewBox="0 0 1000 524" role="img" aria-labelledby="title desc">
+  <title id="title">从工具续轮找到在线服务的代码入口</title>
+  <desc id="desc">服务从 serving/engine.py 启动。示例客户端 stack_agent.py 向 gateway.py 发出请求，ledger.py 为它选择解码副本，policy.py 协调预填和解码。引擎侧由 stack_scheduler.py 和 stack_connector.py 核对状态。control_plane 提供旁路条件，serving 管理缓存和快照，vllm_patches 负责状态传输与读回。</desc>
+  <defs>
+    <style>
+      text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#17343e}
+      .head{font-size:23px;font-weight:700}.body{font-size:18px}
+      .code{font:600 18px Consolas,"Liberation Mono",monospace}
+      .dir{font:600 16px Consolas,"Liberation Mono",monospace;letter-spacing:.3px}
+      .green{fill:#006b57}.rust{fill:#a83e1e}.mute{fill:#425f6b}.white{fill:#fffef9}
+      .wire{fill:none;stroke:#476574;stroke-width:2.3;marker-end:url(#arrow)}
+      .phone{display:none}.pm{font-size:36px;font-weight:600}
+      .pc{font:600 35px Consolas,"Liberation Mono",monospace}
+      @media(max-width:650px){.full{display:none}.phone{display:inline}.wire{stroke-width:4}}
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#476574" d="M0 0 10 5 0 10Z"/></marker>
+  </defs>
+  <rect width="1000" height="524" rx="12" fill="#faf9f4"/>
+  <g class="full">
+    <text x="32" y="43" class="head">一次工具续轮经过哪些文件？</text>
+    <text x="966" y="42" text-anchor="end" class="code green">serving/engine.py  ·  interactive</text>
+    <rect x="32" y="72" width="274" height="116" rx="8" fill="#fffdf9" stroke="#ccd5d1"/>
+    <rect x="363" y="72" width="274" height="116" rx="8" fill="#fffdf9" stroke="#ccd5d1"/>
+    <rect x="694" y="72" width="274" height="116" rx="8" fill="#fffdf9" stroke="#ccd5d1"/>
+    <path d="M316 130H351" class="wire"/><path d="M647 130H682" class="wire"/>
+    <text x="52" y="107" class="head">发回工具结果</text>
+    <text x="52" y="141" class="dir mute">examples/</text>
+    <text x="52" y="168" class="code">stack_agent.py</text>
+    <text x="383" y="107" class="head">检查请求，选择副本</text>
+    <text x="383" y="141" class="dir mute">serving/</text>
+    <text x="383" y="168" class="code">gateway.py · ledger.py</text>
+    <text x="714" y="107" class="head">筛选可旁路的请求</text>
+    <text x="714" y="141" class="dir mute">serving/</text>
+    <text x="714" y="168" class="code">policy.py</text>
+    <path d="M831 188V229" class="wire"/>
+    <text x="814" y="216" class="body mute" text-anchor="end">向引擎发起请求</text>
+    <rect x="32" y="234" width="936" height="75" fill="#17343e" rx="8"/>
+    <text x="52" y="280" class="head white">核对缓存，安排交接</text>
+    <text x="946" y="278" class="code white" text-anchor="end">serving/stack_scheduler.py  ·  serving/stack_connector.py</text>
+    <path d="M180 309V348" class="wire"/><path d="M500 309V348" class="wire"/><path d="M820 309V348" class="wire"/>
+    <rect x="32" y="354" width="296" height="144" rx="8" fill="#dff0e9" stroke="#b6d5ca"/>
+    <rect x="352" y="354" width="296" height="144" rx="8" fill="#e8eff2" stroke="#c0d1d8"/>
+    <rect x="672" y="354" width="296" height="144" rx="8" fill="#faeade" stroke="#e4c9b7"/>
+    <text x="52" y="388" class="head green">能在 D 直接续算吗？</text>
+    <text x="52" y="422" class="dir green">control_plane/</text>
+    <text x="52" y="450" class="code">router_ppd.py</text>
+    <text x="52" y="477" class="body">检查负载和后缀长度</text>
+    <text x="372" y="388" class="head mute">哪些历史还有效？</text>
+    <text x="372" y="422" class="dir mute">serving/</text>
+    <text x="372" y="450" class="code">reuse.py · archive.py</text>
+    <text x="372" y="477" class="body">验证本地页和主存快照</text>
+    <text x="692" y="388" class="head rust">怎样把状态接过来？</text>
+    <text x="692" y="422" class="dir rust">vllm_patches/</text>
+    <text x="692" y="450" class="code">bridge_async.py · tier.py</text>
+    <text x="692" y="477" class="body">跨池传输或读回快照</text>
+  </g>
+  <g class="phone">
+    <rect x="24" y="20" width="952" height="76" rx="11" fill="#17343e"/>
+    <text x="54" y="70" class="pm white">启动服务</text>
+    <text x="922" y="70" class="pc white" text-anchor="end">serving/engine.py</text>
+    <text x="54" y="159" class="pm">发回结果</text>
+    <text x="922" y="159" class="pc green" text-anchor="end">examples/stack_agent.py</text>
+    <path d="M52 187H948M52 272H948M52 357H948" stroke="#c2d2ce" stroke-width="2.5"/>
+    <text x="54" y="243" class="pm">选择副本</text>
+    <text x="922" y="243" class="pc green" text-anchor="end">gateway.py + ledger.py</text>
+    <text x="54" y="328" class="pm">路由初筛</text>
+    <text x="922" y="328" class="pc green" text-anchor="end">serving/policy.py</text>
+    <text x="54" y="413" class="pm">确认复用</text>
+    <text x="922" y="413" class="pc green" text-anchor="end">stack_scheduler.py</text>
+    <text x="54" y="480" class="pm">交接状态</text>
+    <text x="922" y="480" class="pc rust" text-anchor="end">stack_connector.py</text>
+  </g>
+</svg>
