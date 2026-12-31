@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="516" viewBox="0 0 1000 516" role="img" aria-labelledby="title desc">
+  <title id="title">海光 BW1000 单机八卡推理架构</title>
+  <desc id="desc">Agent 网关将长提示交给 TP4 预填池，增量 KV 经过 HIP IPC 发送给 DP4 加 EP4 解码池。空闲时短后缀可以直接在解码池续写，缺页时可以从同机 Mooncake 读回。所有可见输出由解码池生成。</desc>
+  <defs>
+    <style>
+      text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#17343e}
+      .code{font:600 15px Consolas,"Liberation Mono",monospace;letter-spacing:.4px}
+      .small{font-size:17px}.heading{font-size:24px;font-weight:700}
+      .regular{font-size:18px}.bold{font-weight:600}.dcu{font:600 16px Consolas,monospace;text-anchor:middle}
+      .muted{fill:#46616a}.green{fill:#006b57}.rust{fill:#ac4020}.light{fill:#fffef9}
+      .a,.b,.c{stroke-width:2.2;fill:none}.a{stroke:#b54b26}.b{stroke:#006b57}.c{stroke:#425d67}
+      .compact{display:none}.mobile{font-size:37px;font-weight:600;text-anchor:middle}
+      @media(max-width:650px){.compact{display:inline}.full{display:none}}
+    </style>
+    <marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path fill="#b54b26" d="M0 0 10 5 0 10Z"/></marker>
+    <marker id="d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path fill="#006b57" d="M0 0 10 5 0 10Z"/></marker>
+    <marker id="k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path fill="#425d67" d="M0 0 10 5 0 10Z"/></marker>
+  </defs>
+  <rect width="1000" height="516" rx="12" fill="#faf9f4"/>
+  <g class="full">
+  <text x="32" y="33" class="code green">BW1000   /   8 DCU</text>
+  <text x="968" y="33" class="code green" text-anchor="end">QWEN4-35B-A3B   ·   BF16   /   INTERACTIVE</text>
+  <rect x="32" y="54" width="936" height="70" rx="8" fill="#17343e"/>
+  <text x="54" y="98" class="heading light">Agent 网关</text>
+  <text x="202" y="96" class="code light">:8102</text>
+  <path stroke="#6c878e" d="M282 72V106"/>
+  <text x="310" y="96" class="code light">POST /v1/chat/completions</text>
+  <text x="942" y="96" class="regular light" text-anchor="end">会话亲和　·　冷热准入　·　路由</text>
+
+  <path class="a" marker-end="url(#p)" d="M84 124V190"/>
+  <text x="100" y="164" class="regular bold rust">首轮、长后缀或忙时</text>
+  <path class="b" marker-end="url(#d)" d="M644 124V190"/>
+  <text x="661" y="164" class="regular bold green">空闲时的短续轮</text>
+  <path class="c" marker-end="url(#k)" d="M931 192V128"/>
+  <text x="914" y="164" class="small muted" text-anchor="end">回复</text>
+
+  <rect x="32" y="194" width="366" height="170" rx="8" fill="#fffdf9" stroke="#dcc7b7" stroke-width="1.5"/>
+  <path d="M44 194H386" stroke="#b54b26" stroke-width="4"/>
+  <text x="54" y="237" class="heading">预填池　TP4</text>
+  <text x="375" y="235" class="code rust" text-anchor="end">:8100</text>
+  <g fill="#f9e7db">
+    <rect x="54" y="256" width="74" height="41" rx="4"/><rect x="137" y="256" width="74" height="41" rx="4"/>
+    <rect x="220" y="256" width="74" height="41" rx="4"/><rect x="303" y="256" width="74" height="41" rx="4"/>
+  </g>
+  <g><text x="91" y="282" class="dcu rust">DCU 0</text><text x="174" y="282" class="dcu rust">DCU 1</text>
+    <text x="257" y="282" class="dcu rust">DCU 2</text><text x="340" y="282" class="dcu rust">DCU 3</text></g>
+  <text x="54" y="337" class="regular">分块预填前 n−1 个提示 token</text>
+
+  <path class="c" marker-end="url(#k)" d="M409 277H591"/>
+  <text x="500" y="260" class="code muted" text-anchor="middle">HIP IPC</text>
+  <text x="500" y="308" text-anchor="middle" class="small bold">增量 KV + 线性状态</text>
+
+  <rect x="602" y="194" width="366" height="170" rx="8" fill="#fffefb" stroke="#b7d1c8" stroke-width="1.5"/>
+  <path d="M614 194H956" stroke="#006b57" stroke-width="4"/>
+  <text x="624" y="237" class="heading">解码池　DP4 + EP4</text>
+  <text x="945" y="235" class="code green" text-anchor="end">:8101</text>
+  <g fill="#dcefe9">
+    <rect x="624" y="256" width="74" height="41" rx="4"/><rect x="707" y="256" width="74" height="41" rx="4"/>
+    <rect x="790" y="256" width="74" height="41" rx="4"/><rect x="873" y="256" width="74" height="41" rx="4"/>
+  </g>
+  <g><text x="661" y="282" class="dcu green">DCU 4</text><text x="744" y="282" class="dcu green">DCU 5</text>
+    <text x="827" y="282" class="dcu green">DCU 6</text><text x="910" y="282" class="dcu green">DCU 7</text></g>
+  <text x="624" y="337" class="regular">补算后缀　·　MTP1　·　生成回复</text>
+
+  <path class="c" stroke-dasharray="4 4" d="M84 364V410M644 364V386H434V410"/>
+  <path class="b" marker-end="url(#d)" d="M725 365V407"/>
+  <path class="b" marker-end="url(#d)" d="M896 410V367"/>
+  <text x="741" y="393" class="small green">写入</text>
+  <text x="881" y="393" text-anchor="end" class="small green">恢复</text>
+  <rect x="32" y="410" width="456" height="81" rx="7" fill="#e9eeeb"/>
+  <text x="54" y="442" class="regular bold">HBM　活跃前缀保护</text>
+  <text x="54" y="472" class="small muted">两池各自保留页引用，预算 10%，期限 90 秒</text>
+  <rect x="512" y="410" width="456" height="81" rx="7" fill="#dfeee8"/>
+  <text x="534" y="442" class="regular bold green">Mooncake　同机主存快照</text>
+  <text x="534" y="472" class="small muted">每个 D 副本 2 GiB，校验读回，消费后回收</text>
+  </g>
+  <g class="compact">
+    <rect x="24" y="22" width="952" height="88" rx="12" fill="#17343e"/>
+    <text x="500" y="79" class="mobile light">Agent 网关　·　八卡 BW1000</text>
+    <path d="M65 110V196" style="stroke-width:4" class="a" marker-end="url(#p)"/>
+    <path d="M631 110V196" style="stroke-width:4" class="b" marker-end="url(#d)"/>
+    <text x="246" y="168" class="mobile rust">首轮 / 长提示</text>
+    <text x="810" y="168" class="mobile green">空闲短续轮</text>
+    <rect x="24" y="204" width="372" height="148" fill="#f9e7db" rx="12"/>
+    <rect x="604" y="204" width="372" height="148" fill="#dcefe9" rx="12"/>
+    <text x="210" y="264" class="mobile">预填　TP4</text>
+    <text x="210" y="320" class="mobile rust">DCU 0–3</text>
+    <text x="790" y="264" class="mobile">解码　DP4 + EP4</text>
+    <text x="790" y="320" class="mobile green">DCU 4–7</text>
+    <path d="M415 294H582" style="stroke-width:4" class="c" marker-end="url(#k)"/>
+    <text x="500" y="263" class="mobile muted">HIP IPC</text>
+    <path d="M210 354V407M655 354V379H425V407" stroke-dasharray="8 8" class="c" style="stroke-width:4"/>
+    <path d="M818 354V407" class="b" style="stroke-width:3" marker-start="url(#d)" marker-end="url(#d)"/>
+    <rect x="24" y="410" width="460" height="84" fill="#e9eeeb" rx="9"/>
+    <rect x="516" y="410" width="460" height="84" fill="#dcefe9" rx="9"/>
+    <text x="254" y="465" class="mobile">HBM 活跃保护</text>
+    <text x="746" y="465" class="mobile green">Mooncake 恢复</text>
+  </g>
+</svg>
