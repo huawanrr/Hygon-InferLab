@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="314" viewBox="0 0 1000 314" role="img" aria-labelledby="title desc">
+  <title id="title">输入净增 49 个 token，为什么要补算 141 个</title>
+  <desc id="desc">首轮共 3260 个 token。D 确认前 3 段完整前缀，每段 1056 个，共 3168 个。首轮末尾距离这个边界还有 92 个。工具返回后总长 3309 个，净增 49 个。续轮从边界后算起，长度为 92 加 49，即 141 个。示意图放大了尾部。</desc>
+  <style>
+    text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#17343e}
+    .green{fill:#006b57}.rust{fill:#a83e1e}.light{fill:#fffef9}.mute{fill:#46616a}
+    .title{font-size:22px;font-weight:700}.label{font-size:18px}.number{font-size:24px;font-weight:600}
+    .mid{text-anchor:middle}.compact{display:none}.phone{font-size:37px;font-weight:600}
+    @media(max-width:650px){.compact{display:inline}.full{display:none}}
+  </style>
+  <rect width="1000" height="314" rx="12" fill="#faf9f4"/>
+  <g class="full">
+    <text x="32" y="43" class="title">续轮从哪个位置开始补算？</text>
+    <text x="968" y="42" class="label mute" text-anchor="end">live01　·　单位为 token　·　尾部放大示意</text>
+    <text x="32" y="110" class="title">首轮</text>
+    <text x="160" y="110" text-anchor="end" class="number">3,260</text>
+    <text x="32" y="194" class="title">续轮</text>
+    <text x="160" y="194" text-anchor="end" class="number">3,309</text>
+    <g fill="#dcefe9">
+      <rect x="190" y="73" width="158" height="57" rx="5"/>
+      <rect x="354" y="73" width="158" height="57" rx="5"/>
+      <rect x="518" y="73" width="158" height="57" rx="5"/>
+    </g>
+    <rect x="692" y="73" width="146" height="57" rx="5" fill="#fae5d6"/>
+    <rect x="190" y="157" width="486" height="57" rx="5" fill="#006b57"/>
+    <rect x="692" y="157" width="146" height="57" rx="5" fill="#fae5d6"/>
+    <rect x="844" y="157" width="124" height="57" rx="5" fill="#f4cfb5"/>
+    <path stroke="#53717a" stroke-width="2" stroke-dasharray="4 4" d="M684 62V225"/>
+    <g class="mid">
+      <text x="269" y="110" class="number green">1,056</text>
+      <text x="433" y="110" class="number green">1,056</text>
+      <text x="597" y="110" class="number green">1,056</text>
+      <text x="765" y="109" class="title rust">尾部 92</text>
+      <text x="433" y="194" class="number light">复用前缀 3,168</text>
+      <text x="765" y="194" class="number rust">92</text>
+      <text x="906" y="193" class="title rust">净增 49</text>
+      <path d="M191 229V240H675V229" stroke="#006b57" stroke-width="2" fill="none"/>
+      <path d="M693 229V240H967V229" stroke="#a83e1e" stroke-width="2" fill="none"/>
+      <text x="433" y="276" class="title green">3 段完整前缀，合计 3,168</text>
+      <text x="830" y="276" class="title rust">补算 92 + 49 = 141</text>
+    </g>
+  </g>
+  <g class="compact phone">
+    <text x="40" y="67">首轮 3,260</text>
+    <text x="40" y="163">续轮 3,309</text>
+    <rect x="248" y="20" width="443" height="76" rx="9" fill="#dcefe9"/>
+    <rect x="710" y="20" width="145" height="76" rx="9" fill="#fae5d6"/>
+    <rect x="248" y="116" width="443" height="76" rx="9" fill="#006b57"/>
+    <rect x="710" y="116" width="250" height="76" rx="9" fill="#fae5d6"/>
+    <g class="mid">
+      <text x="469" y="70" class="green">3 × 1,056</text>
+      <text x="782" y="70" class="rust">92</text>
+      <text x="469" y="166" class="light">复用 3,168</text>
+      <text x="835" y="166" class="rust">92 + 49</text>
+      <text x="500" y="265">净增 49，需补算 141 个 token</text>
+    </g>
+  </g>
+</svg>

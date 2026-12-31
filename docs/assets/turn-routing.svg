@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="436" viewBox="0 0 1000 436" role="img" aria-labelledby="title desc">
+  <title id="title">工具结果返回后，网关和解码池怎样选择续轮路径</title>
+  <desc id="desc">对于允许旁路的短续轮，D 优先复用显存中完整的前缀。显存缺页时，有匹配的主存快照就从 Mooncake 恢复。池忙、后缀太长或两处都无可用状态时，由 P 预填并把缺失状态交给 D。三条路径的回复都在 D 生成，interactive 配置启用单步 MTP。</desc>
+  <defs>
+    <style>
+      text{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#17343e}
+      .label{font-size:18px;font-weight:600}.head{font-size:24px;font-weight:700}.body{font-size:18px}
+      .route{font:600 17px Consolas,"Liberation Mono",monospace}
+      .green{fill:#006b57}.rust{fill:#a83e1e}.mute{fill:#415d68}.light{fill:#fffef9}
+      .mid{text-anchor:middle}.wire{fill:none;stroke:#4c6b73;stroke-width:2.4;marker-end:url(#arrow)}
+      .compact{display:none}.phone{font-size:36px;font-weight:600}
+      @media(max-width:650px){.full{display:none}.compact{display:inline}.wire{stroke-width:4}}
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#4c6b73" d="M0 0 10 5 0 10Z"/></marker>
+  </defs>
+  <rect width="1000" height="436" rx="12" fill="#faf9f4"/>
+  <g class="full">
+    <rect x="32" y="26" width="936" height="68" rx="8" fill="#17343e"/>
+    <text x="55" y="69" class="head light">工具结果随完整对话返回</text>
+    <text x="942" y="67" text-anchor="end" class="body light">网关先看负载与会话，符合条件时再由 D 核对前缀</text>
+    <path class="wire" d="M182 94V131"/><path class="wire" d="M500 94V131"/><path class="wire" d="M818 94V131"/>
+    <g class="mid">
+      <rect x="32" y="136" width="300" height="166" rx="8" fill="#e1f2ec" stroke="#afcec4"/>
+      <text x="182" y="169" class="label green">D 空闲，显存前缀完整</text>
+      <text x="182" y="210" class="head">直接在 D 续算</text>
+      <text x="182" y="240" class="body mute">复用受保护的页，只算后缀</text>
+      <text x="182" y="279" class="route green">guarded-ppd</text>
+      <rect x="350" y="136" width="300" height="166" rx="8" fill="#e8eff2" stroke="#c0d1d8"/>
+      <text x="500" y="169" class="label mute">D 空闲，显存缺页但有快照</text>
+      <text x="500" y="210" class="head">从 Mooncake 恢复</text>
+      <text x="500" y="240" class="body mute">核验并读回前缀，再算后缀</text>
+      <text x="500" y="279" class="route mute">mooncake-restore</text>
+      <rect x="668" y="136" width="300" height="166" rx="8" fill="#faeade" stroke="#e4c9b7"/>
+      <text x="818" y="169" class="label rust">池忙、后缀长或两处都没命中</text>
+      <text x="818" y="210" class="head">交给 P 预填</text>
+      <text x="818" y="240" class="body mute">D 复用已有页，P 补齐状态</text>
+      <text x="818" y="279" class="route rust">pd-native-output</text>
+    </g>
+    <path class="wire" d="M182 302V339"/><path class="wire" d="M500 302V339"/><path class="wire" d="M818 302V339"/>
+    <rect x="32" y="344" width="936" height="66" rx="8" fill="#17343e"/>
+    <text x="55" y="385" class="head light">D 统一生成回复</text>
+    <text x="942" y="384" text-anchor="end" class="body light">开启 MTP1 时，每步可先提出一个候选 token，交给主模型验证</text>
+  </g>
+  <g class="compact phone">
+    <rect x="24" y="20" width="952" height="76" rx="10" fill="#17343e"/>
+    <text x="500" y="70" class="light mid">工具返回后，谁来处理这一轮？</text>
+    <rect x="24" y="111" width="952" height="66" rx="8" fill="#e1f2ec"/>
+    <rect x="24" y="185" width="952" height="66" rx="8" fill="#e8eff2"/>
+    <rect x="24" y="259" width="952" height="66" rx="8" fill="#faeade"/>
+    <text x="54" y="156" class="green">短续轮，前缀还在显存</text>
+    <path class="wire" d="M473 144H555"/>
+    <text x="605" y="156" class="green">D 直接续算</text>
+    <text x="54" y="230" class="mute">显存缺页，快照可用</text>
+    <path class="wire" d="M473 218H555"/>
+    <text x="605" y="230" class="mute">Mooncake 恢复</text>
+    <text x="54" y="304" class="rust">池忙、后缀长或未命中</text>
+    <path class="wire" d="M473 292H555"/>
+    <text x="605" y="304" class="rust">P 预填后交接</text>
+    <rect x="24" y="340" width="952" height="76" rx="10" fill="#17343e"/>
+    <text x="500" y="390" class="light mid">D 生成回复 · MTP1 可先草拟一个 token</text>
+  </g>
+</svg>
