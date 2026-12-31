@@ -1,0 +1,522 @@
+{
+  "utc": "2026-12-31T10:47:17.605932+00:00",
+  "tag": "live01",
+  "profile": "interactive",
+  "endpoint": "http://127.0.0.1:8102/v1",
+  "package_sha256": "b8f225ec286a6cf57f044cc02e8a10451fe536e1070589cec7996b4b5a0ce29c",
+  "matching_sources": 58,
+  "ready": true,
+  "released": 2,
+  "published": 2,
+  "pending": [],
+  "devices": {
+    "start": 1798713673.5686946,
+    "as_of": "2026-12-31T10:47:06.905838+00:00",
+    "memory_mib": [
+      [
+        0,
+        58619
+      ],
+      [
+        1,
+        58579
+      ],
+      [
+        2,
+        58579
+      ],
+      [
+        3,
+        58579
+      ],
+      [
+        4,
+        58389
+      ],
+      [
+        5,
+        58389
+      ],
+      [
+        6,
+        58380
+      ],
+      [
+        7,
+        58380
+      ]
+    ],
+    "mtp_ranks": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "numa_mib": [
+      [
+        0,
+        2,
+        2048
+      ],
+      [
+        1,
+        2,
+        2048
+      ],
+      [
+        2,
+        5,
+        2048
+      ],
+      [
+        3,
+        5,
+        2048
+      ]
+    ],
+    "store_master": "a1731a2d23221bb8ad4052b0b25d9788910a4ea567eb46ecdf6ad2039cf12ee9",
+    "runtime": "persistent",
+    "store_ports": [
+      19087,
+      19088,
+      19089
+    ],
+    "warnings": {
+      "thunk": 15,
+      "draft_group": 13
+    }
+  },
+  "cases": [
+    {
+      "case": "active",
+      "call": "a6035778c843345759166e5c54a4ae0e3",
+      "continuation": "ae58cbcaa993049ea916eed122e4f7ff0",
+      "case_result": "COBALT27",
+      "route": "guarded-ppd",
+      "rank": 1,
+      "local": 3168,
+      "n": 3309,
+      "suffix": 141,
+      "mtp": {
+        "num_drafts": 17,
+        "num_draft_tokens": 17,
+        "num_accepted_tokens": 17
+      },
+      "written": 138643456,
+      "requests": [
+        {
+          "event": "request",
+          "id": "a6035778c843345759166e5c54a4ae0e3",
+          "pid": 1245129,
+          "pool": "bw8",
+          "phase": "generate",
+          "ok": true,
+          "route": "pd-native-output",
+          "n": 3260,
+          "lane": "cold",
+          "estimated": 0,
+          "expected_ms": 931.4285714285714,
+          "ttft_ms": null,
+          "elapsed_ms": 3739.623,
+          "error": null,
+          "cancellation": null,
+          "render_retries": 0,
+          "policy": "auto",
+          "decision": "checkpoint",
+          "probe": false,
+          "snapshot_requested": true,
+          "selected_prefix": null
+        },
+        {
+          "event": "request",
+          "id": "ae58cbcaa993049ea916eed122e4f7ff0",
+          "pid": 1245129,
+          "pool": "bw8",
+          "phase": "generate",
+          "ok": true,
+          "route": "guarded-ppd",
+          "n": 3309,
+          "lane": "warm",
+          "estimated": 3168,
+          "expected_ms": 40.285714285714285,
+          "ttft_ms": null,
+          "elapsed_ms": 505.081,
+          "error": null,
+          "cancellation": null,
+          "render_retries": 0,
+          "policy": "auto",
+          "decision": "resident",
+          "probe": true,
+          "snapshot_requested": false,
+          "selected_prefix": 3168
+        }
+      ],
+      "protected_pages": 7,
+      "events": [
+        {
+          "kind": "draft_witness",
+          "tid": "a6035778c843345759166e5c54a4ae0e3",
+          "stamp": 8741391.525811963,
+          "ok": true
+        },
+        {
+          "kind": "store_put",
+          "tid": "a6035778c843345759166e5c54a4ae0e3",
+          "stamp": 8741392.781081235,
+          "rank": 1,
+          "n": 3168,
+          "seconds": 0.20280424132943153,
+          "bytes": 138643456,
+          "objects": 9,
+          "packets": 1,
+          "groups": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            3
+          ],
+          "timing": {
+            "pack": 0.02494421973824501,
+            "storage": 0.13034570217132568,
+            "hash": 0.045970579609274864,
+            "verify": 0.0,
+            "spacing": 0.0
+          },
+          "numa": 2,
+          "verified": true,
+          "node_budget_GBps": 24.0
+        },
+        {
+          "kind": "tier_commit",
+          "tid": "a6035778c843345759166e5c54a4ae0e3",
+          "stamp": 8741392.78936607,
+          "policy": "save",
+          "success": true,
+          "current": true
+        },
+        {
+          "kind": "release",
+          "tid": "a6035778c843345759166e5c54a4ae0e3",
+          "stamp": 8741392.562032104,
+          "expired": false
+        },
+        {
+          "kind": "protect",
+          "tid": "a6035778c843345759166e5c54a4ae0e3",
+          "stamp": 8741391.526028475,
+          "side": "P",
+          "n": 3168,
+          "joint": 3168,
+          "pages": 10,
+          "used": 10,
+          "cap": 414
+        },
+        {
+          "kind": "protect",
+          "tid": "a6035778c843345759166e5c54a4ae0e3",
+          "stamp": 8741393.315691922,
+          "side": "D",
+          "n": 3168,
+          "joint": 3168,
+          "pages": 7,
+          "used": 7,
+          "cap": 82
+        },
+        {
+          "kind": "draft_import",
+          "tid": [
+            "a6035778c843345759166e5c54a4ae0e3"
+          ],
+          "stamp": 8741392.820546526,
+          "rank": 1,
+          "local": [
+            0
+          ],
+          "tokens": [
+            3259
+          ],
+          "graph": true
+        },
+        {
+          "kind": "agent_decision",
+          "tid": "ae58cbcaa993049ea916eed122e4f7ff0",
+          "stamp": 8741393.355406353,
+          "route": "ppd",
+          "reason": "resident",
+          "n": 3309,
+          "rank": 1,
+          "local": 3168
+        },
+        {
+          "kind": "protect",
+          "tid": "ae58cbcaa993049ea916eed122e4f7ff0",
+          "stamp": 8741393.824726373,
+          "side": "D",
+          "n": 3168,
+          "joint": 3168,
+          "pages": 7,
+          "used": 7,
+          "cap": 82
+        },
+        {
+          "kind": "protected_return",
+          "tid": "ae58cbcaa993049ea916eed122e4f7ff0",
+          "stamp": 8741393.354122212,
+          "side": "D",
+          "origin": "a6035778c843345759166e5c54a4ae0e3",
+          "n": 3168,
+          "pages": 7,
+          "matched": 7
+        },
+        {
+          "kind": "draft_import",
+          "tid": [
+            "ae58cbcaa993049ea916eed122e4f7ff0"
+          ],
+          "stamp": 8741393.362155925,
+          "rank": 1,
+          "local": [
+            3168
+          ],
+          "tokens": [
+            3168
+          ],
+          "graph": false
+        }
+      ]
+    },
+    {
+      "case": "park",
+      "call": "a6c2abff484a64dd392afcf4f95e18b8d",
+      "continuation": "aaff13f2a687a42168bec8ee2879ce205",
+      "case_result": "COBALT27",
+      "route": "mooncake-restore",
+      "rank": 0,
+      "local": 3168,
+      "n": 3309,
+      "suffix": 141,
+      "mtp": {
+        "num_drafts": 17,
+        "num_draft_tokens": 17,
+        "num_accepted_tokens": 17
+      },
+      "written": 138643456,
+      "requests": [
+        {
+          "event": "request",
+          "id": "a6c2abff484a64dd392afcf4f95e18b8d",
+          "pid": 1245129,
+          "pool": "bw8",
+          "phase": "generate",
+          "ok": true,
+          "route": "pd-native-output",
+          "n": 3260,
+          "lane": "cold",
+          "estimated": 0,
+          "expected_ms": 931.4285714285714,
+          "ttft_ms": null,
+          "elapsed_ms": 2780.646,
+          "error": null,
+          "cancellation": null,
+          "render_retries": 0,
+          "policy": "park",
+          "decision": "checkpoint",
+          "probe": false,
+          "snapshot_requested": true,
+          "selected_prefix": null
+        },
+        {
+          "event": "request",
+          "id": "aaff13f2a687a42168bec8ee2879ce205",
+          "pid": 1245129,
+          "pool": "bw8",
+          "phase": "generate",
+          "ok": true,
+          "route": "mooncake-restore",
+          "n": 3309,
+          "lane": "warm",
+          "estimated": 3168,
+          "expected_ms": 40.285714285714285,
+          "ttft_ms": null,
+          "elapsed_ms": 609.851,
+          "error": null,
+          "cancellation": null,
+          "render_retries": 0,
+          "policy": "wake",
+          "decision": "archive",
+          "probe": true,
+          "snapshot_requested": false,
+          "selected_prefix": 3168
+        }
+      ],
+      "removed": 7,
+      "read": 138643456,
+      "verified": true,
+      "read_ms": 140.897,
+      "reclaimed": 9,
+      "remaining": 0,
+      "events": [
+        {
+          "kind": "draft_witness",
+          "tid": "a6c2abff484a64dd392afcf4f95e18b8d",
+          "stamp": 8741395.678640228,
+          "ok": true
+        },
+        {
+          "kind": "store_put",
+          "tid": "a6c2abff484a64dd392afcf4f95e18b8d",
+          "stamp": 8741396.208698912,
+          "rank": 0,
+          "n": 3168,
+          "seconds": 0.15831631608307362,
+          "bytes": 138643456,
+          "objects": 9,
+          "packets": 1,
+          "groups": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            3
+          ],
+          "timing": {
+            "pack": 0.02186954952776432,
+            "storage": 0.087523078545928,
+            "hash": 0.04757837578654289,
+            "verify": 0.0,
+            "spacing": 0.0
+          },
+          "numa": 2,
+          "verified": true,
+          "node_budget_GBps": 24.0
+        },
+        {
+          "kind": "tier_commit",
+          "tid": "a6c2abff484a64dd392afcf4f95e18b8d",
+          "stamp": 8741396.218707742,
+          "policy": "save",
+          "success": true,
+          "current": true
+        },
+        {
+          "kind": "release",
+          "tid": "a6c2abff484a64dd392afcf4f95e18b8d",
+          "stamp": 8741396.035765901,
+          "expired": false
+        },
+        {
+          "kind": "agent_park",
+          "tid": "a6c2abff484a64dd392afcf4f95e18b8d",
+          "stamp": 8741396.745044433,
+          "removed": 7,
+          "rank": 0,
+          "n": 3168
+        },
+        {
+          "kind": "draft_import",
+          "tid": [
+            "a6c2abff484a64dd392afcf4f95e18b8d"
+          ],
+          "stamp": 8741396.250384072,
+          "rank": 0,
+          "local": [
+            0
+          ],
+          "tokens": [
+            3259
+          ],
+          "graph": true
+        },
+        {
+          "kind": "agent_decision",
+          "tid": "aaff13f2a687a42168bec8ee2879ce205",
+          "stamp": 8741396.78308502,
+          "route": "restore",
+          "reason": "archive",
+          "n": 3309,
+          "rank": 0,
+          "local": 3168
+        },
+        {
+          "kind": "protect",
+          "tid": "aaff13f2a687a42168bec8ee2879ce205",
+          "stamp": 8741397.357829845,
+          "side": "D",
+          "n": 3168,
+          "joint": 3168,
+          "pages": 7,
+          "used": 7,
+          "cap": 82
+        },
+        {
+          "kind": "store_get",
+          "tid": "aaff13f2a687a42168bec8ee2879ce205",
+          "stamp": 8741396.924916727,
+          "origin": "a6c2abff484a64dd392afcf4f95e18b8d",
+          "rank": 0,
+          "n": 3168,
+          "seconds": 0.14089711755514145,
+          "bytes": 138643456,
+          "objects": 9,
+          "packets": 1,
+          "groups": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            3
+          ],
+          "timing": {
+            "pack": 0.02995113469660282,
+            "storage": 0.01176992803812027,
+            "hash": 0.0473621841520071,
+            "verify": 0.05061428248882294,
+            "spacing": 0.0
+          },
+          "numa": 2,
+          "verified": true,
+          "node_budget_GBps": 24.0
+        },
+        {
+          "kind": "agent_restore",
+          "tid": "aaff13f2a687a42168bec8ee2879ce205",
+          "stamp": 8741396.937903406,
+          "rank": 0,
+          "origin": "a6c2abff484a64dd392afcf4f95e18b8d",
+          "ok": true
+        },
+        {
+          "kind": "tier_gc",
+          "tid": "aaff13f2a687a42168bec8ee2879ce205",
+          "stamp": 8741408.274681857,
+          "origin": "a6c2abff484a64dd392afcf4f95e18b8d",
+          "rank": 0,
+          "count": 9,
+          "bytes": 138643456,
+          "attempt": 11,
+          "elapsed": 11.017332362011075,
+          "remaining": 0
+        },
+        {
+          "kind": "draft_import",
+          "tid": [
+            "aaff13f2a687a42168bec8ee2879ce205"
+          ],
+          "stamp": 8741396.964141287,
+          "rank": 0,
+          "local": [
+            0
+          ],
+          "tokens": [
+            3168
+          ],
+          "graph": false
+        }
+      ]
+    }
+  ]
+}

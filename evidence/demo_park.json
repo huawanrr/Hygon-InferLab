@@ -1,0 +1,24 @@
+{
+  "mode": "park",
+  "call": {
+    "X-BW-Request": "a6c2abff484a64dd392afcf4f95e18b8d",
+    "X-BW-Stack": "interactive",
+    "X-BW-Route": "pd-native-output",
+    "X-BW-Decision": "checkpoint",
+    "X-BW-Archive": "requested"
+  },
+  "tool": "lookup_ticket {\"ticket\": 73}",
+  "result": {
+    "X-BW-Request": "aaff13f2a687a42168bec8ee2879ce205",
+    "X-BW-Stack": "interactive",
+    "X-BW-Route": "mooncake-restore",
+    "X-BW-Decision": "archive",
+    "X-BW-Local": "3168"
+  },
+  "answer": "COBALT27",
+  "spec_decode": {
+    "num_drafts": 17,
+    "num_draft_tokens": 17,
+    "num_accepted_tokens": 17
+  }
+}
