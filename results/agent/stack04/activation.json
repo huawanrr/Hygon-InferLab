@@ -1,0 +1,118 @@
+[
+  {
+    "peers": {
+      "kind": "peers",
+      "rank": 0,
+      "pid": 1228131,
+      "boot": "8709a97e841330fbb3ccedd00d2d78e6",
+      "rows": 40000896,
+      "checked": 384,
+      "imports": 3
+    },
+    "store": {
+      "kind": "store",
+      "rank": 0,
+      "pid": 1228131,
+      "boot": "8709a97e841330fbb3ccedd00d2d78e6",
+      "node": 2,
+      "mib": 2048,
+      "segments": 1,
+      "async_lane": true,
+      "verify": true
+    },
+    "mtp": {
+      "kind": "mtp",
+      "rank": 0,
+      "pid": 1228131,
+      "boot": "8709a97e841330fbb3ccedd00d2d78e6",
+      "width": 2
+    }
+  },
+  {
+    "peers": {
+      "kind": "peers",
+      "rank": 1,
+      "pid": 1228136,
+      "boot": "8709a97e841330fbb3ccedd00d2d78e6",
+      "rows": 40000896,
+      "checked": 384,
+      "imports": 3
+    },
+    "store": {
+      "kind": "store",
+      "rank": 1,
+      "pid": 1228136,
+      "boot": "8709a97e841330fbb3ccedd00d2d78e6",
+      "node": 2,
+      "mib": 2048,
+      "segments": 1,
+      "async_lane": true,
+      "verify": true
+    },
+    "mtp": {
+      "kind": "mtp",
+      "rank": 1,
+      "pid": 1228136,
+      "boot": "8709a97e841330fbb3ccedd00d2d78e6",
+      "width": 2
+    }
+  },
+  {
+    "peers": {
+      "kind": "peers",
+      "rank": 2,
+      "pid": 1228140,
+      "boot": "8709a97e841330fbb3ccedd00d2d78e6",
+      "rows": 40000896,
+      "checked": 384,
+      "imports": 3
+    },
+    "store": {
+      "kind": "store",
+      "rank": 2,
+      "pid": 1228140,
+      "boot": "8709a97e841330fbb3ccedd00d2d78e6",
+      "node": 5,
+      "mib": 2048,
+      "segments": 1,
+      "async_lane": true,
+      "verify": true
+    },
+    "mtp": {
+      "kind": "mtp",
+      "rank": 2,
+      "pid": 1228140,
+      "boot": "8709a97e841330fbb3ccedd00d2d78e6",
+      "width": 2
+    }
+  },
+  {
+    "peers": {
+      "kind": "peers",
+      "rank": 3,
+      "pid": 1228137,
+      "boot": "8709a97e841330fbb3ccedd00d2d78e6",
+      "rows": 40000896,
+      "checked": 384,
+      "imports": 3
+    },
+    "store": {
+      "kind": "store",
+      "rank": 3,
+      "pid": 1228137,
+      "boot": "8709a97e841330fbb3ccedd00d2d78e6",
+      "node": 5,
+      "mib": 2048,
+      "segments": 1,
+      "async_lane": true,
+      "verify": true
+    },
+    "mtp": {
+      "kind": "mtp",
+      "rank": 3,
+      "pid": 1228137,
+      "boot": "8709a97e841330fbb3ccedd00d2d78e6",
+      "width": 2
+    }
+  }
+]

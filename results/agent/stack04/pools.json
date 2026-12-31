@@ -1,0 +1,14 @@
+[
+  {
+    "name": "bw8",
+    "p": "http://127.0.0.1:8100",
+    "d": "http://127.0.0.1:8101",
+    "slots": 4,
+    "cold": 1,
+    "tokens": 73728,
+    "rate": 3500,
+    "chunk": 1584,
+    "profile": "interactive",
+    "suffix": 1024
+  }
+]

@@ -1,0 +1,128 @@
+[
+ {
+  "case": "no_stop",
+  "tid": "a45fd3ae2c1bc45cca7e84410ae7fac01",
+  "rank": 0,
+  "prompt": 42,
+  "p_local": 0,
+  "d_local": 0,
+  "p_steps": [
+   41
+  ],
+  "bytes": 66020928,
+  "graph": true,
+  "released": true
+ },
+ {
+  "case": "stop",
+  "tid": "aa61478a782924e2da1429f251c941326",
+  "rank": 1,
+  "prompt": 42,
+  "p_local": 0,
+  "d_local": 0,
+  "p_steps": [
+   41
+  ],
+  "bytes": 66020928,
+  "graph": true,
+  "released": true
+ },
+ {
+  "case": "stop_stream",
+  "tid": "a9d91d3c40d9a42c28001fd3735fd4ec9",
+  "rank": 2,
+  "prompt": 42,
+  "p_local": 0,
+  "d_local": 0,
+  "p_steps": [
+   41
+  ],
+  "bytes": 66020928,
+  "graph": true,
+  "released": true
+ },
+ {
+  "case": "structured",
+  "tid": "a367f8924c03f422a8ab3e3b94e76addd",
+  "rank": 3,
+  "prompt": 36,
+  "p_local": 0,
+  "d_local": 0,
+  "p_steps": [
+   35
+  ],
+  "bytes": 65880128,
+  "graph": true,
+  "released": true
+ },
+ {
+  "case": "format",
+  "tid": "ae3dd94d8395c436789123106cfa67c37",
+  "rank": 0,
+  "prompt": 36,
+  "p_local": 0,
+  "d_local": 0,
+  "p_steps": [
+   35
+  ],
+  "bytes": 65880128,
+  "graph": true,
+  "released": true
+ },
+ {
+  "case": "seed",
+  "tid": "a87932134706e42c28eb8c9919c04c297",
+  "rank": 1,
+  "prompt": 33,
+  "p_local": 0,
+  "d_local": 0,
+  "p_steps": [
+   32
+  ],
+  "bytes": 65812544,
+  "graph": true,
+  "released": true
+ },
+ {
+  "case": "seed_again",
+  "tid": "aa99a5fb64b204447a4f69e597545fef5",
+  "rank": 1,
+  "prompt": 33,
+  "p_local": 0,
+  "d_local": 0,
+  "p_steps": [
+   32
+  ],
+  "bytes": 65812544,
+  "graph": true,
+  "released": true
+ },
+ {
+  "case": "ignore",
+  "tid": "ad7535071320c4491a8246d9439583dc5",
+  "rank": 0,
+  "prompt": 29,
+  "p_local": 0,
+  "d_local": 0,
+  "p_steps": [
+   28
+  ],
+  "bytes": 65719616,
+  "graph": true,
+  "released": true
+ },
+ {
+  "case": "one",
+  "tid": "accd5269986e943e5aa8c84a7eef60727",
+  "rank": 1,
+  "prompt": 34,
+  "p_local": 0,
+  "d_local": 0,
+  "p_steps": [
+   33
+  ],
+  "bytes": 65835072,
+  "graph": true,
+  "released": true
+ }
+]

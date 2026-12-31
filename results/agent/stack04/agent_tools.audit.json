@@ -1,0 +1,17 @@
+{
+  "profile": "interactive",
+  "call": "aafa5bf60db8847c5835e31d47033a465",
+  "resume": "a83f5e462fb4446b4b6908fb726331670",
+  "rank": 3,
+  "archive_bytes": 138643456,
+  "active_prefix": 3168,
+  "delta": 177,
+  "tool": "lookup_ticket",
+  "result": "COBALT27",
+  "matches_direct": true,
+  "spec_decode": {
+    "num_drafts": 17,
+    "num_draft_tokens": 17,
+    "num_accepted_tokens": 17
+  }
+}

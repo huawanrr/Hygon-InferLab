@@ -1,0 +1,16 @@
+[
+ {
+  "case": "plain",
+  "tid": "a342d972eeed9405dbce5184bdc170f15",
+  "rank": 0,
+  "prompt": 35,
+  "p_local": 0,
+  "d_local": 0,
+  "p_steps": [
+   34
+  ],
+  "bytes": 65857600,
+  "graph": true,
+  "released": true
+ }
+]

@@ -1,0 +1,380 @@
+{
+  "original_files": 55,
+  "current_files": 58,
+  "changes": [
+    "control_plane/__init__.py",
+    "eight/master.py",
+    "serving/adapters.py",
+    "serving/archive.py",
+    "serving/branch.py",
+    "serving/engine.py",
+    "serving/gateway.py",
+    "serving/policy.py",
+    "serving/readiness.py",
+    "serving/reuse.py",
+    "serving/stack_connector.py",
+    "serving/stack_scheduler.py",
+    "serving/store.py",
+    "serving/tickets.py"
+  ],
+  "cases": {
+    "overlap": {
+      "prior": {
+        "tag": "stack02",
+        "rank": 3,
+        "n": 3194,
+        "answer": "48",
+        "local": 2112,
+        "external": 1082,
+        "bytes": 90204736,
+        "events": [
+          {
+            "kind": "agent_import",
+            "tid": "a72b00f77ee33499eba8e17599bea5172",
+            "stamp": 8739469.506551575,
+            "n": 3194,
+            "rank": 3
+          },
+          {
+            "kind": "D_hit",
+            "tid": "a72b00f77ee33499eba8e17599bea5172",
+            "stamp": 8739469.507499464,
+            "local": 2112,
+            "n": 3195
+          },
+          {
+            "kind": "draft_import",
+            "tid": [
+              "a72b00f77ee33499eba8e17599bea5172"
+            ],
+            "stamp": 8739469.583509339,
+            "rank": 3,
+            "local": [
+              2112
+            ],
+            "tokens": [
+              3194
+            ],
+            "graph": false
+          },
+          {
+            "kind": "hetero",
+            "tid": "a72b00f77ee33499eba8e17599bea5172",
+            "stamp": 8739469.537437215,
+            "dp_rank": 3,
+            "n": 3194,
+            "external": 1082,
+            "groups": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              2
+            ],
+            "bytes": 90204736,
+            "segments": 591,
+            "plans": 9,
+            "pack": 0.003164079040288925,
+            "move": 0.025380238890647888,
+            "verified": false,
+            "queue_s": 0.000255020335316658,
+            "plan_s": 0.0016048271209001541,
+            "submit_s": 0.001304231584072113,
+            "upload_ms": 0.02239999920129776,
+            "copy_ms": 0.869280993938446,
+            "check_ms": 0.00559999980032444,
+            "upstream_ready": false,
+            "stream_wait_ms": 8.905282974243164,
+            "whole": true,
+            "fence": true,
+            "priority": -1,
+            "transfer_start": 8739469.508860007,
+            "transfer_post": 8739469.512024086,
+            "transfer_end": 8739469.537404325,
+            "observed": 8739469.520868909,
+            "async_bridge": true
+          },
+          {
+            "kind": "release",
+            "tid": "a72b00f77ee33499eba8e17599bea5172",
+            "stamp": 8739469.539621055,
+            "expired": false
+          }
+        ]
+      },
+      "current": {
+        "tag": "stack04",
+        "rank": 3,
+        "n": 3194,
+        "answer": "48",
+        "local": 3168,
+        "external": 26,
+        "bytes": 65671744,
+        "events": [
+          {
+            "kind": "agent_import",
+            "tid": "a8bd0fd1cfd89444eabcf37ae555afc6e",
+            "stamp": 8740605.881341755,
+            "n": 3194,
+            "rank": 3
+          },
+          {
+            "kind": "D_hit",
+            "tid": "a8bd0fd1cfd89444eabcf37ae555afc6e",
+            "stamp": 8740605.882674057,
+            "local": 3168,
+            "n": 3195
+          },
+          {
+            "kind": "draft_import",
+            "tid": [
+              "a8bd0fd1cfd89444eabcf37ae555afc6e"
+            ],
+            "stamp": 8740605.954409013,
+            "rank": 3,
+            "local": [
+              3168
+            ],
+            "tokens": [
+              3194
+            ],
+            "graph": false
+          },
+          {
+            "kind": "witnessed_reuse",
+            "tid": "a8bd0fd1cfd89444eabcf37ae555afc6e",
+            "stamp": 8740605.882624608,
+            "previous": 2112,
+            "local": 3168,
+            "external": 26
+          },
+          {
+            "kind": "hetero",
+            "tid": "a8bd0fd1cfd89444eabcf37ae555afc6e",
+            "stamp": 8740605.910233704,
+            "dp_rank": 3,
+            "n": 3194,
+            "external": 26,
+            "groups": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "bytes": 65671744,
+            "segments": 525,
+            "plans": 7,
+            "pack": 0.0034576524049043655,
+            "move": 0.022064676508307457,
+            "verified": false,
+            "queue_s": 0.0003954935818910599,
+            "plan_s": 0.0016140658408403397,
+            "submit_s": 0.001448092982172966,
+            "upload_ms": 0.022398000583052635,
+            "copy_ms": 0.6345599889755249,
+            "check_ms": 0.00559999980032444,
+            "upstream_ready": false,
+            "stream_wait_ms": 6.3856000900268555,
+            "whole": true,
+            "fence": true,
+            "priority": -1,
+            "transfer_start": 8740605.884676905,
+            "transfer_post": 8740605.888134558,
+            "transfer_end": 8740605.910199234,
+            "observed": 8740605.894098,
+            "async_bridge": true
+          },
+          {
+            "kind": "release",
+            "tid": "a8bd0fd1cfd89444eabcf37ae555afc6e",
+            "stamp": 8740605.91183966,
+            "expired": false
+          }
+        ]
+      },
+      "reduction_pct": 27.197
+    },
+    "same": {
+      "prior": {
+        "tag": "stack02",
+        "rank": 1,
+        "n": 3194,
+        "answer": "48",
+        "local": 2112,
+        "external": 1082,
+        "bytes": 90204736,
+        "events": [
+          {
+            "kind": "agent_import",
+            "tid": "a9664e4290d94427b9a52359400630f6f",
+            "stamp": 8739483.206128413,
+            "n": 3194,
+            "rank": 1
+          },
+          {
+            "kind": "D_hit",
+            "tid": "a9664e4290d94427b9a52359400630f6f",
+            "stamp": 8739483.20689002,
+            "local": 2112,
+            "n": 3195
+          },
+          {
+            "kind": "draft_import",
+            "tid": [
+              "a9664e4290d94427b9a52359400630f6f"
+            ],
+            "stamp": 8739483.2780015,
+            "rank": 1,
+            "local": [
+              2112
+            ],
+            "tokens": [
+              3194
+            ],
+            "graph": false
+          },
+          {
+            "kind": "hetero",
+            "tid": "a9664e4290d94427b9a52359400630f6f",
+            "stamp": 8739483.261328023,
+            "dp_rank": 1,
+            "n": 3194,
+            "external": 1082,
+            "groups": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              2
+            ],
+            "bytes": 90204736,
+            "segments": 591,
+            "plans": 9,
+            "pack": 0.0034606214612722397,
+            "move": 0.029757840558886528,
+            "verified": false,
+            "queue_s": 0.0002546515315771103,
+            "plan_s": 0.0018094182014465332,
+            "submit_s": 0.0013965517282485962,
+            "upload_ms": 0.02287999913096428,
+            "copy_ms": 0.8664000034332275,
+            "check_ms": 0.00559999980032444,
+            "upstream_ready": false,
+            "stream_wait_ms": 8.782395362854004,
+            "whole": true,
+            "fence": true,
+            "priority": -1,
+            "transfer_start": 8739483.22807274,
+            "transfer_post": 8739483.231533362,
+            "transfer_end": 8739483.261291202,
+            "observed": 8739483.240361396,
+            "async_bridge": true
+          },
+          {
+            "kind": "release",
+            "tid": "a9664e4290d94427b9a52359400630f6f",
+            "stamp": 8739483.263295652,
+            "expired": false
+          }
+        ]
+      },
+      "current": {
+        "tag": "stack04",
+        "rank": 1,
+        "n": 3194,
+        "answer": "48",
+        "local": 3168,
+        "external": 26,
+        "bytes": 65671744,
+        "events": [
+          {
+            "kind": "agent_import",
+            "tid": "a78bc162162c54bf593921cd6d902cdee",
+            "stamp": 8740609.86964491,
+            "n": 3194,
+            "rank": 1
+          },
+          {
+            "kind": "D_hit",
+            "tid": "a78bc162162c54bf593921cd6d902cdee",
+            "stamp": 8740609.8706245,
+            "local": 3168,
+            "n": 3195
+          },
+          {
+            "kind": "draft_import",
+            "tid": [
+              "a78bc162162c54bf593921cd6d902cdee"
+            ],
+            "stamp": 8740609.937143687,
+            "rank": 1,
+            "local": [
+              3168
+            ],
+            "tokens": [
+              3194
+            ],
+            "graph": false
+          },
+          {
+            "kind": "witnessed_reuse",
+            "tid": "a78bc162162c54bf593921cd6d902cdee",
+            "stamp": 8740609.870578539,
+            "previous": 2112,
+            "local": 3168,
+            "external": 26
+          },
+          {
+            "kind": "hetero",
+            "tid": "a78bc162162c54bf593921cd6d902cdee",
+            "stamp": 8740609.920537928,
+            "dp_rank": 1,
+            "n": 3194,
+            "external": 26,
+            "groups": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "bytes": 65671744,
+            "segments": 525,
+            "plans": 7,
+            "pack": 0.0029202457517385483,
+            "move": 0.026908911764621735,
+            "verified": false,
+            "queue_s": 0.00024318136274814606,
+            "plan_s": 0.0015305038541555405,
+            "submit_s": 0.0011465605348348618,
+            "upload_ms": 0.02271999977529049,
+            "copy_ms": 0.6359990239143372,
+            "check_ms": 0.005919999908655882,
+            "upstream_ready": false,
+            "stream_wait_ms": 9.623512268066406,
+            "whole": true,
+            "fence": true,
+            "priority": -1,
+            "transfer_start": 8740609.89067751,
+            "transfer_post": 8740609.893597756,
+            "transfer_end": 8740609.920506667,
+            "observed": 8740609.903124651,
+            "async_bridge": true
+          },
+          {
+            "kind": "release",
+            "tid": "a78bc162162c54bf593921cd6d902cdee",
+            "stamp": 8740609.922627548,
+            "expired": false
+          }
+        ]
+      },
+      "reduction_pct": 27.197
+    }
+  }
+}

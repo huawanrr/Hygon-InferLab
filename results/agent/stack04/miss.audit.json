@@ -1,0 +1,29 @@
+[
+  {
+    "tid": "ada20f37a921b421fa1cde4f4a37ada03",
+    "case": "park",
+    "decision": "checkpoint",
+    "archive_preserved": true,
+    "selected": null,
+    "output": "42",
+    "releases": 1
+  },
+  {
+    "tid": "aa4b57429b6dc4f59b5292a91684f6758",
+    "case": "missing_marker",
+    "decision": "archive_unavailable",
+    "archive_preserved": true,
+    "selected": "0",
+    "output": "48",
+    "releases": 1
+  },
+  {
+    "tid": "aaf976d870c454339a02f0ad11352a09a",
+    "case": "over_limit",
+    "decision": "archive_suffix",
+    "archive_preserved": true,
+    "selected": "0",
+    "output": "48",
+    "releases": 1
+  }
+]

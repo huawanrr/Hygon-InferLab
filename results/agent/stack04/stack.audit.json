@@ -1,0 +1,785 @@
+{
+  "profile": "interactive",
+  "spec_decode": {
+    "num_drafts": 6,
+    "num_draft_tokens": 6,
+    "num_accepted_tokens": 6
+  },
+  "requests": [
+    {
+      "case": "active",
+      "tid": "a052e5f9c225c492691af037f723152fe",
+      "rank": 0,
+      "route": "pd-native-output",
+      "reason": "no_history",
+      "n": 3169,
+      "local": null,
+      "events": {
+        "protect": [
+          {
+            "kind": "protect",
+            "tid": "a052e5f9c225c492691af037f723152fe",
+            "stamp": 8740553.458587069,
+            "side": "P",
+            "n": 3168,
+            "joint": 3168,
+            "pages": 10,
+            "used": 10,
+            "cap": 414
+          },
+          {
+            "kind": "protect",
+            "tid": "a052e5f9c225c492691af037f723152fe",
+            "stamp": 8740553.6217738,
+            "side": "D",
+            "n": 3168,
+            "joint": 3168,
+            "pages": 7,
+            "used": 7,
+            "cap": 82
+          }
+        ],
+        "draft_witness": [
+          {
+            "kind": "draft_witness",
+            "tid": "a052e5f9c225c492691af037f723152fe",
+            "stamp": 8740553.458416218,
+            "ok": true
+          }
+        ],
+        "draft_prefix": [
+          {
+            "kind": "draft_prefix",
+            "tid": "a052e5f9c225c492691af037f723152fe",
+            "stamp": 8740553.555637393,
+            "pages": 3,
+            "n": 3168,
+            "local": 0
+          }
+        ],
+        "draft_import": [
+          {
+            "kind": "draft_import",
+            "tid": [
+              "a052e5f9c225c492691af037f723152fe"
+            ],
+            "stamp": 8740553.563346991,
+            "rank": 0,
+            "local": [
+              0
+            ],
+            "tokens": [
+              3168
+            ],
+            "graph": true
+          }
+        ],
+        "draft_join": [
+          {
+            "kind": "draft_join",
+            "tid": [
+              "a052e5f9c225c492691af037f723152fe"
+            ],
+            "stamp": 8740553.562629735,
+            "rank": 0,
+            "graph": true,
+            "n": 1,
+            "padded": 1
+          }
+        ],
+        "hetero": [
+          {
+            "kind": "hetero",
+            "tid": "a052e5f9c225c492691af037f723152fe",
+            "stamp": 8740553.535672862,
+            "dp_rank": 0,
+            "n": 3168,
+            "external": 3168,
+            "groups": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              3
+            ],
+            "bytes": 138668096,
+            "segments": 690,
+            "plans": 7,
+            "pack": 0.04368269443511963,
+            "move": 0.01093926839530468,
+            "verified": false,
+            "queue_s": 0.0004195552319288254,
+            "plan_s": 0.0019220560789108276,
+            "submit_s": 0.041341083124279976,
+            "upload_ms": 0.3875190019607544,
+            "copy_ms": 40.5746955871582,
+            "check_ms": 0.006719999946653843,
+            "upstream_ready": true,
+            "stream_wait_ms": 0.47679999470710754,
+            "whole": true,
+            "fence": true,
+            "priority": -1,
+            "transfer_start": 8740553.48101503,
+            "transfer_post": 8740553.524697725,
+            "transfer_end": 8740553.535636993,
+            "observed": 8740553.525476761,
+            "async_bridge": true
+          }
+        ],
+        "release": [
+          {
+            "kind": "release",
+            "tid": "a052e5f9c225c492691af037f723152fe",
+            "stamp": 8740553.537872393,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "case": "return",
+      "tid": "a11795ff518964edd91896fc332552695",
+      "rank": 0,
+      "route": "guarded-ppd",
+      "reason": "resident",
+      "n": 3195,
+      "local": "3168",
+      "events": {
+        "protect": [
+          {
+            "kind": "protect",
+            "tid": "a11795ff518964edd91896fc332552695",
+            "stamp": 8740554.127231251,
+            "side": "D",
+            "n": 3168,
+            "joint": 3168,
+            "pages": 7,
+            "used": 7,
+            "cap": 82
+          }
+        ],
+        "protected_return": [
+          {
+            "kind": "protected_return",
+            "tid": "a11795ff518964edd91896fc332552695",
+            "stamp": 8740553.721667709,
+            "side": "D",
+            "origin": "a052e5f9c225c492691af037f723152fe",
+            "n": 3168,
+            "pages": 7,
+            "matched": 7
+          }
+        ],
+        "agent_decision": [
+          {
+            "kind": "agent_decision",
+            "tid": "a11795ff518964edd91896fc332552695",
+            "stamp": 8740553.723295214,
+            "route": "ppd",
+            "reason": "resident",
+            "n": 3195,
+            "rank": 0,
+            "local": 3168
+          }
+        ],
+        "draft_import": [
+          {
+            "kind": "draft_import",
+            "tid": [
+              "a11795ff518964edd91896fc332552695"
+            ],
+            "stamp": 8740553.729795283,
+            "rank": 0,
+            "local": [
+              3168
+            ],
+            "tokens": [
+              3168
+            ],
+            "graph": false
+          }
+        ]
+      }
+    },
+    {
+      "case": "park",
+      "tid": "ac86ce756d44b4c318e2ec24cf9e8498e",
+      "rank": 1,
+      "route": "pd-native-output",
+      "reason": "checkpoint",
+      "n": 3279,
+      "local": null,
+      "events": {
+        "agent_park": [
+          {
+            "kind": "agent_park",
+            "tid": "ac86ce756d44b4c318e2ec24cf9e8498e",
+            "stamp": 8740556.610806992,
+            "removed": 7,
+            "rank": 1,
+            "n": 3168
+          }
+        ],
+        "store_put": [
+          {
+            "kind": "store_put",
+            "tid": "ac86ce756d44b4c318e2ec24cf9e8498e",
+            "stamp": 8740556.462162754,
+            "rank": 1,
+            "n": 3168,
+            "seconds": 0.18943295814096928,
+            "bytes": 138643456,
+            "objects": 9,
+            "packets": 1,
+            "groups": [
+              1,
+              1,
+              1,
+              1,
+              0,
+              3
+            ],
+            "timing": {
+              "pack": 0.023256519809365273,
+              "storage": 0.1178824920207262,
+              "hash": 0.046601301059126854,
+              "verify": 0.0,
+              "spacing": 0.0
+            },
+            "numa": 2,
+            "verified": true,
+            "node_budget_GBps": 24.0
+          }
+        ],
+        "tier_commit": [
+          {
+            "kind": "tier_commit",
+            "tid": "ac86ce756d44b4c318e2ec24cf9e8498e",
+            "stamp": 8740556.482514607,
+            "policy": "save",
+            "success": true,
+            "current": true
+          }
+        ],
+        "draft_witness": [
+          {
+            "kind": "draft_witness",
+            "tid": "ac86ce756d44b4c318e2ec24cf9e8498e",
+            "stamp": 8740555.860389734,
+            "ok": true
+          }
+        ],
+        "draft_prefix": [
+          {
+            "kind": "draft_prefix",
+            "tid": "ac86ce756d44b4c318e2ec24cf9e8498e",
+            "stamp": 8740556.501922982,
+            "pages": 3,
+            "n": 3278,
+            "local": 0
+          }
+        ],
+        "draft_import": [
+          {
+            "kind": "draft_import",
+            "tid": [
+              "ac86ce756d44b4c318e2ec24cf9e8498e"
+            ],
+            "stamp": 8740556.51270598,
+            "rank": 1,
+            "local": [
+              0
+            ],
+            "tokens": [
+              3278
+            ],
+            "graph": true
+          }
+        ],
+        "draft_join": [
+          {
+            "kind": "draft_join",
+            "tid": [
+              "ac86ce756d44b4c318e2ec24cf9e8498e"
+            ],
+            "stamp": 8740556.51174002,
+            "rank": 1,
+            "graph": true,
+            "n": 1,
+            "padded": 1
+          }
+        ],
+        "hetero": [
+          {
+            "kind": "hetero",
+            "tid": "ac86ce756d44b4c318e2ec24cf9e8498e",
+            "stamp": 8740556.25762397,
+            "dp_rank": 1,
+            "n": 3278,
+            "external": 3278,
+            "groups": [
+              2,
+              2,
+              2,
+              2,
+              1,
+              4
+            ],
+            "bytes": 206266688,
+            "segments": 1204,
+            "plans": 9,
+            "pack": 0.3594670481979847,
+            "move": 0.006822030991315842,
+            "verified": true,
+            "queue_s": 0.0005132053047418594,
+            "plan_s": 0.011109879240393639,
+            "submit_s": 0.3478439636528492,
+            "upload_ms": 0.388480007648468,
+            "copy_ms": 146.05763244628906,
+            "check_ms": 186.0182342529297,
+            "upstream_ready": true,
+            "stream_wait_ms": 0.30559900403022766,
+            "whole": true,
+            "fence": true,
+            "priority": -1,
+            "transfer_start": 8740555.891293611,
+            "transfer_post": 8740556.25076066,
+            "transfer_end": 8740556.25758269,
+            "observed": 8740556.25084366,
+            "async_bridge": true
+          }
+        ],
+        "release": [
+          {
+            "kind": "release",
+            "tid": "ac86ce756d44b4c318e2ec24cf9e8498e",
+            "stamp": 8740556.259804131,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "case": "wake",
+      "tid": "a7ff000cbd6f043b184875d48b22151f8",
+      "rank": 1,
+      "route": "mooncake-restore",
+      "reason": "archive",
+      "n": 3305,
+      "local": "3168",
+      "events": {
+        "protect": [
+          {
+            "kind": "protect",
+            "tid": "a7ff000cbd6f043b184875d48b22151f8",
+            "stamp": 8740557.47097873,
+            "side": "D",
+            "n": 3168,
+            "joint": 3168,
+            "pages": 7,
+            "used": 7,
+            "cap": 82
+          }
+        ],
+        "agent_decision": [
+          {
+            "kind": "agent_decision",
+            "tid": "a7ff000cbd6f043b184875d48b22151f8",
+            "stamp": 8740556.71485638,
+            "route": "restore",
+            "reason": "archive",
+            "n": 3305,
+            "rank": 1,
+            "local": 3168
+          }
+        ],
+        "agent_restore": [
+          {
+            "kind": "agent_restore",
+            "tid": "a7ff000cbd6f043b184875d48b22151f8",
+            "stamp": 8740556.865053143,
+            "rank": 1,
+            "origin": "ac86ce756d44b4c318e2ec24cf9e8498e",
+            "ok": true
+          }
+        ],
+        "store_get": [
+          {
+            "kind": "store_get",
+            "tid": "a7ff000cbd6f043b184875d48b22151f8",
+            "stamp": 8740556.860760784,
+            "origin": "ac86ce756d44b4c318e2ec24cf9e8498e",
+            "rank": 1,
+            "n": 3168,
+            "seconds": 0.14466003328561783,
+            "bytes": 138643456,
+            "objects": 9,
+            "packets": 1,
+            "groups": [
+              1,
+              1,
+              1,
+              1,
+              0,
+              3
+            ],
+            "timing": {
+              "pack": 0.02691098116338253,
+              "storage": 0.019982250407338142,
+              "hash": 0.04662108048796654,
+              "verify": 0.050190070644021034,
+              "spacing": 0.0
+            },
+            "numa": 2,
+            "verified": true,
+            "node_budget_GBps": 24.0
+          }
+        ],
+        "draft_prefix": [
+          {
+            "kind": "draft_prefix",
+            "tid": "a7ff000cbd6f043b184875d48b22151f8",
+            "stamp": 8740556.885506807,
+            "pages": 3,
+            "n": 3168,
+            "local": 0
+          }
+        ],
+        "draft_import": [
+          {
+            "kind": "draft_import",
+            "tid": [
+              "a7ff000cbd6f043b184875d48b22151f8"
+            ],
+            "stamp": 8740556.892235378,
+            "rank": 1,
+            "local": [
+              0
+            ],
+            "tokens": [
+              3168
+            ],
+            "graph": false
+          }
+        ]
+      }
+    },
+    {
+      "case": "guard_off",
+      "tid": "a3bb0ec887d294036b0bae4da208afbf0",
+      "rank": 0,
+      "route": "pd-native-output",
+      "reason": "disabled",
+      "n": 3241,
+      "local": null,
+      "events": {
+        "protect": [
+          {
+            "kind": "protect",
+            "tid": "a3bb0ec887d294036b0bae4da208afbf0",
+            "stamp": 8740558.054266093,
+            "side": "P",
+            "n": 3168,
+            "joint": 3168,
+            "pages": 10,
+            "used": 10,
+            "cap": 414
+          },
+          {
+            "kind": "protect",
+            "tid": "a3bb0ec887d294036b0bae4da208afbf0",
+            "stamp": 8740558.191820484,
+            "side": "D",
+            "n": 3168,
+            "joint": 3168,
+            "pages": 7,
+            "used": 7,
+            "cap": 82
+          }
+        ],
+        "protected_return": [
+          {
+            "kind": "protected_return",
+            "tid": "a3bb0ec887d294036b0bae4da208afbf0",
+            "stamp": 8740557.550500946,
+            "side": "P",
+            "origin": "a052e5f9c225c492691af037f723152fe",
+            "n": 3168,
+            "pages": 10,
+            "matched": 10
+          },
+          {
+            "kind": "protected_return",
+            "tid": "a3bb0ec887d294036b0bae4da208afbf0",
+            "stamp": 8740558.076232253,
+            "side": "D",
+            "origin": "a11795ff518964edd91896fc332552695",
+            "n": 3168,
+            "pages": 7,
+            "matched": 7
+          }
+        ],
+        "witnessed_reuse": [
+          {
+            "kind": "witnessed_reuse",
+            "tid": "a3bb0ec887d294036b0bae4da208afbf0",
+            "stamp": 8740558.080210248,
+            "previous": 2112,
+            "local": 3168,
+            "external": 72
+          }
+        ],
+        "draft_witness": [
+          {
+            "kind": "draft_witness",
+            "tid": "a3bb0ec887d294036b0bae4da208afbf0",
+            "stamp": 8740558.054062301,
+            "ok": true
+          }
+        ],
+        "draft_prefix": [
+          {
+            "kind": "draft_prefix",
+            "tid": "a3bb0ec887d294036b0bae4da208afbf0",
+            "stamp": 8740558.126763757,
+            "pages": 3,
+            "n": 3240,
+            "local": 3168
+          }
+        ],
+        "draft_import": [
+          {
+            "kind": "draft_import",
+            "tid": [
+              "a3bb0ec887d294036b0bae4da208afbf0"
+            ],
+            "stamp": 8740558.134304184,
+            "rank": 0,
+            "local": [
+              3168
+            ],
+            "tokens": [
+              3240
+            ],
+            "graph": true
+          }
+        ],
+        "draft_join": [
+          {
+            "kind": "draft_join",
+            "tid": [
+              "a3bb0ec887d294036b0bae4da208afbf0"
+            ],
+            "stamp": 8740558.133528039,
+            "rank": 0,
+            "graph": true,
+            "n": 1,
+            "padded": 1
+          }
+        ],
+        "hetero": [
+          {
+            "kind": "hetero",
+            "tid": "a3bb0ec887d294036b0bae4da208afbf0",
+            "stamp": 8740558.107676925,
+            "dp_rank": 0,
+            "n": 3240,
+            "external": 72,
+            "groups": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "bytes": 66741824,
+            "segments": 525,
+            "plans": 7,
+            "pack": 0.004063596948981285,
+            "move": 0.020198402926325798,
+            "verified": false,
+            "queue_s": 0.0005523860454559326,
+            "plan_s": 0.001579824835062027,
+            "submit_s": 0.0019313860684633255,
+            "upload_ms": 0.30031898617744446,
+            "copy_ms": 1.0633599758148193,
+            "check_ms": 0.006560000125318766,
+            "upstream_ready": true,
+            "stream_wait_ms": 0.5305600166320801,
+            "whole": true,
+            "fence": true,
+            "priority": -1,
+            "transfer_start": 8740558.083369005,
+            "transfer_post": 8740558.087432602,
+            "transfer_end": 8740558.107631005,
+            "observed": 8740558.087904317,
+            "async_bridge": true
+          }
+        ],
+        "release": [
+          {
+            "kind": "release",
+            "tid": "a3bb0ec887d294036b0bae4da208afbf0",
+            "stamp": 8740558.109607494,
+            "expired": false
+          }
+        ]
+      }
+    },
+    {
+      "case": "large",
+      "tid": "ab999e15b05d243238bd23970efa3d9da",
+      "rank": 1,
+      "route": "pd-native-output",
+      "reason": "large_delta",
+      "n": 5706,
+      "local": null,
+      "events": {
+        "protect": [
+          {
+            "kind": "protect",
+            "tid": "ab999e15b05d243238bd23970efa3d9da",
+            "stamp": 8740560.096803311,
+            "side": "P",
+            "n": 5280,
+            "joint": 5280,
+            "pages": 14,
+            "used": 24,
+            "cap": 414
+          },
+          {
+            "kind": "protect",
+            "tid": "ab999e15b05d243238bd23970efa3d9da",
+            "stamp": 8740560.242746318,
+            "side": "D",
+            "n": 5280,
+            "joint": 3168,
+            "pages": 9,
+            "used": 9,
+            "cap": 82
+          }
+        ],
+        "protected_return": [
+          {
+            "kind": "protected_return",
+            "tid": "ab999e15b05d243238bd23970efa3d9da",
+            "stamp": 8740560.123481384,
+            "side": "D",
+            "origin": "a7ff000cbd6f043b184875d48b22151f8",
+            "n": 3168,
+            "pages": 7,
+            "matched": 7
+          }
+        ],
+        "witnessed_reuse": [
+          {
+            "kind": "witnessed_reuse",
+            "tid": "ab999e15b05d243238bd23970efa3d9da",
+            "stamp": 8740560.125568941,
+            "previous": 2112,
+            "local": 3168,
+            "external": 2537
+          }
+        ],
+        "draft_witness": [
+          {
+            "kind": "draft_witness",
+            "tid": "ab999e15b05d243238bd23970efa3d9da",
+            "stamp": 8740560.09657452,
+            "ok": true
+          }
+        ],
+        "draft_prefix": [
+          {
+            "kind": "draft_prefix",
+            "tid": "ab999e15b05d243238bd23970efa3d9da",
+            "stamp": 8740560.173605043,
+            "pages": 5,
+            "n": 5705,
+            "local": 3168
+          }
+        ],
+        "draft_import": [
+          {
+            "kind": "draft_import",
+            "tid": [
+              "ab999e15b05d243238bd23970efa3d9da"
+            ],
+            "stamp": 8740560.182149181,
+            "rank": 1,
+            "local": [
+              3168
+            ],
+            "tokens": [
+              5705
+            ],
+            "graph": true
+          }
+        ],
+        "draft_join": [
+          {
+            "kind": "draft_join",
+            "tid": [
+              "ab999e15b05d243238bd23970efa3d9da"
+            ],
+            "stamp": 8740560.181346174,
+            "rank": 1,
+            "graph": true,
+            "n": 1,
+            "padded": 1
+          }
+        ],
+        "hetero": [
+          {
+            "kind": "hetero",
+            "tid": "ab999e15b05d243238bd23970efa3d9da",
+            "stamp": 8740560.154702524,
+            "dp_rank": 1,
+            "n": 5705,
+            "external": 2537,
+            "groups": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              3
+            ],
+            "bytes": 124008000,
+            "segments": 657,
+            "plans": 9,
+            "pack": 0.004344018176198006,
+            "move": 0.02161407470703125,
+            "verified": false,
+            "queue_s": 0.00046627409756183624,
+            "plan_s": 0.0018834266811609268,
+            "submit_s": 0.0019943173974752426,
+            "upload_ms": 0.2972800135612488,
+            "copy_ms": 1.5774379968643188,
+            "check_ms": 0.005760000087320805,
+            "upstream_ready": true,
+            "stream_wait_ms": 0.4443199932575226,
+            "whole": true,
+            "fence": true,
+            "priority": -1,
+            "transfer_start": 8740560.12871021,
+            "transfer_post": 8740560.133054228,
+            "transfer_end": 8740560.154668303,
+            "observed": 8740560.133852316,
+            "async_bridge": true
+          }
+        ],
+        "release": [
+          {
+            "kind": "release",
+            "tid": "ab999e15b05d243238bd23970efa3d9da",
+            "stamp": 8740560.155699963,
+            "expired": false
+          }
+        ]
+      }
+    }
+  ]
+}

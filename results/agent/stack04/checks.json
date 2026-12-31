@@ -1,0 +1,66 @@
+{
+  "windows": "141 passed, 2 skipped in 11.56s",
+  "skipped": "Linux flock, test_tickets.py lines 109 and 131",
+  "linux": "143 passed in 14.52s",
+  "stopped": {
+    "8101": {
+      "pid": null,
+      "ok": false
+    },
+    "8100": {
+      "pid": null,
+      "ok": false
+    },
+    "8102": {
+      "pid": null,
+      "ok": false
+    }
+  },
+  "raw_smi_after": [
+    "0       51.0C    78.0W      auto     1000.0W    0%         0.0%      0.0%      0.0%      Normal",
+    "1       49.0C    74.0W      auto     1000.0W    0%         0.0%      0.0%      0.0%      Normal",
+    "2       49.0C    74.0W      auto     1000.0W    0%         0.0%      0.0%      0.0%      Normal",
+    "3       50.0C    78.0W      auto     1000.0W    0%         0.0%      0.0%      0.0%      Normal",
+    "4       50.0C    67.0W      auto     1000.0W    0%         0.0%      0.0%      0.0%      Normal",
+    "5       51.0C    73.0W      auto     1000.0W    0%         0.0%      0.0%      0.0%      Normal",
+    "6       51.0C    70.0W      auto     1000.0W    0%         0.0%      0.0%      0.0%      Normal",
+    "7       51.0C    69.0W      auto     1000.0W    0%         0.0%      0.0%      0.0%      Normal"
+  ],
+  "engines": {
+    "8100": {
+      "raw_sha256": "0e6167ffbdf44bdd0101822d4f514ea49d10dfb1f469a024c8709ad9e773b4b0",
+      "roct_mismatch": 6,
+      "tokenizer_config_probes": 12,
+      "engine_dead_before_stop": 0,
+      "engine_dead_after_stop": 0,
+      "allocator_cleanup_error": 0,
+      "shutdown": [
+        "(APIServer pid=1224355) INFO 12-31 18:34:54 [launcher.py:129] [shutdown] API server: shutdown triggered",
+        "(EngineCore pid=1224430) INFO 12-31 18:34:54 [core.py:1361] [shutdown] EngineCore: trigger received signal=SIGTERM",
+        "(EngineCore pid=1224430) WARNING 12-31 18:34:59 [multiproc_executor.py:484] [shutdown] Executor: workers still running after grace period; sending SIGTERM count=4",
+        "(APIServer pid=1224355) INFO:     Application shutdown complete."
+      ]
+    },
+    "8101": {
+      "raw_sha256": "4865d4ad0d433efe16137ebff12b9a4e65b6ffa0607705f9d34a5644cabe3367",
+      "roct_mismatch": 9,
+      "tokenizer_config_probes": 18,
+      "engine_dead_before_stop": 0,
+      "engine_dead_after_stop": 1,
+      "allocator_cleanup_error": 0,
+      "shutdown": [
+        "(APIServer pid=1224354) INFO 12-31 18:34:54 [launcher.py:129] [shutdown] API server: shutdown triggered",
+        "(EngineCore_DP0 pid=1227195) INFO 12-31 18:34:54 [core.py:1361] [shutdown] EngineCore: trigger received signal=SIGTERM",
+        "(EngineCore_DP1 pid=1227196) INFO 12-31 18:34:54 [core.py:1361] [shutdown] EngineCore: trigger received signal=SIGTERM",
+        "(EngineCore_DP2 pid=1227197) INFO 12-31 18:34:54 [core.py:1361] [shutdown] EngineCore: trigger received signal=SIGTERM",
+        "(EngineCore_DP3 pid=1227198) INFO 12-31 18:34:54 [core.py:1361] [shutdown] EngineCore: trigger received signal=SIGTERM",
+        "(EngineCore_DP2 pid=1227197) WARNING 12-31 18:34:59 [multiproc_executor.py:484] [shutdown] Executor: workers still running after grace period; sending SIGTERM count=1",
+        "(EngineCore_DP0 pid=1227195) WARNING 12-31 18:34:59 [multiproc_executor.py:484] [shutdown] Executor: workers still running after grace period; sending SIGTERM count=1",
+        "(EngineCore_DP1 pid=1227196) WARNING 12-31 18:34:59 [multiproc_executor.py:484] [shutdown] Executor: workers still running after grace period; sending SIGTERM count=1",
+        "(EngineCore_DP3 pid=1227198) WARNING 12-31 18:34:59 [multiproc_executor.py:484] [shutdown] Executor: workers still running after grace period; sending SIGTERM count=1",
+        "(APIServer pid=1224354) ERROR 12-31 18:35:05 [async_llm.py:829] vllm.v1.engine.exceptions.EngineDeadError: EngineCore encountered an issue. See stack trace (above) for the root cause.",
+        "(APIServer pid=1224354) INFO:     Application shutdown complete."
+      ]
+    }
+  }
+}

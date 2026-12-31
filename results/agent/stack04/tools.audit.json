@@ -1,0 +1,58 @@
+[
+ {
+  "case": "tool_auto",
+  "tid": "a9c22647959dd4f8a8f57cfbff23eee11",
+  "rank": 0,
+  "prompt": 193,
+  "p_local": 0,
+  "d_local": 0,
+  "p_steps": [
+   192
+  ],
+  "bytes": 69529664,
+  "graph": true,
+  "released": true
+ },
+ {
+  "case": "tool_named",
+  "tid": "af895c5b3c4e540f0af4b5bebabb2812e",
+  "rank": 1,
+  "prompt": 193,
+  "p_local": 0,
+  "d_local": 0,
+  "p_steps": [
+   192
+  ],
+  "bytes": 69529664,
+  "graph": true,
+  "released": true
+ },
+ {
+  "case": "tool_history",
+  "tid": "ab6a493f11a94487ba30a100fc594c530",
+  "rank": 2,
+  "prompt": 235,
+  "p_local": 0,
+  "d_local": 0,
+  "p_steps": [
+   234
+  ],
+  "bytes": 70504000,
+  "graph": true,
+  "released": true
+ },
+ {
+  "case": "thinking",
+  "tid": "a08b9722b2d2147fc820d25e1eb0a7d74",
+  "rank": 3,
+  "prompt": 36,
+  "p_local": 0,
+  "d_local": 0,
+  "p_steps": [
+   35
+  ],
+  "bytes": 65880128,
+  "graph": true,
+  "released": true
+ }
+]

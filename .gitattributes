@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.py text eol=lf
+*.sh text eol=lf
+*.md text eol=lf
+*.png binary
+*.jpg binary
+/results/agent/stack04/** -text
+/evidence/** -text
+/SHA256.json -text

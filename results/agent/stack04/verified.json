@@ -1,0 +1,85 @@
+{
+  "profile": "interactive",
+  "source_files": 58,
+  "agent": 18,
+  "agent_pd": 17,
+  "real_gateway": 35,
+  "routes": {
+    "pd-native-output": 31,
+    "guarded-ppd": 2,
+    "mooncake-restore": 1,
+    "native": 1
+  },
+  "faults_ms": {
+    "schema": 8.79,
+    "invalid": 12.302,
+    "lost": 3.704,
+    "disconnect": 12.026
+  },
+  "released": 35,
+  "restore": {
+    "prefix": 3168,
+    "bytes": 138643456,
+    "objects": 9,
+    "reclaimed": true,
+    "read_ms": 144.66
+  },
+  "drafts": {
+    "num_drafts": 6,
+    "num_draft_tokens": 6,
+    "num_accepted_tokens": 6
+  },
+  "wake_drafts": {
+    "num_drafts": 1,
+    "num_draft_tokens": 1,
+    "num_accepted_tokens": 1
+  },
+  "ppd_drafts": {
+    "num_drafts": 1,
+    "num_draft_tokens": 1,
+    "num_accepted_tokens": 1
+  },
+  "tool": {
+    "profile": "interactive",
+    "call": "aafa5bf60db8847c5835e31d47033a465",
+    "resume": "a83f5e462fb4446b4b6908fb726331670",
+    "rank": 3,
+    "archive_bytes": 138643456,
+    "active_prefix": 3168,
+    "delta": 177,
+    "tool": "lookup_ticket",
+    "result": "COBALT27",
+    "matches_direct": true,
+    "spec_decode": {
+      "num_drafts": 17,
+      "num_draft_tokens": 17,
+      "num_accepted_tokens": 17
+    }
+  },
+  "busy": {
+    "overlap": {
+      "rank": 3,
+      "anchor": 2,
+      "external": 26,
+      "bytes": 65671744,
+      "overlap_ms": 1111.848,
+      "drafts": {
+        "num_drafts": 49,
+        "num_draft_tokens": 49,
+        "num_accepted_tokens": 49
+      }
+    },
+    "same": {
+      "rank": 1,
+      "anchor": 1,
+      "external": 26,
+      "bytes": 65671744,
+      "overlap_ms": 1135.485,
+      "drafts": {
+        "num_drafts": 49,
+        "num_draft_tokens": 49,
+        "num_accepted_tokens": 49
+      }
+    }
+  }
+}

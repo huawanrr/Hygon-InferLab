@@ -1,0 +1,17 @@
+{
+  "profile": "interactive",
+  "anchor_rank": 2,
+  "join_rank": 3,
+  "anchor": "acd809f1554b9414997c8e0deb7fabfe6",
+  "join_id": "a8bd0fd1cfd89444eabcf37ae555afc6e",
+  "overlap_remaining_ms": 1111.848,
+  "anchor_output": 96,
+  "route": "pd-native-output",
+  "reason": "busy",
+  "external": 26,
+  "spec_decode": {
+    "num_drafts": 49,
+    "num_draft_tokens": 49,
+    "num_accepted_tokens": 49
+  }
+}

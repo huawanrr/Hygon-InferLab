@@ -1,0 +1,97 @@
+{
+  "preflight": {
+    "8101": "kv_consumer",
+    "tool": "Qwen3EngineToolParser",
+    "reasoning": "Qwen3ParserReasoningAdapter",
+    "8100": "kv_producer",
+    "profile": "interactive",
+    "connector": "StackConnector",
+    "scheduler": "StackPrefillScheduler",
+    "image": "0.28.1+dtk2604.torch2110.2609171627.g77acaf",
+    "mistral": "1.12.0"
+  },
+  "api": {
+    "8101": {
+      "pid": 1224354,
+      "experiment_hooks": false,
+      "boot": "8709a97e841330fbb3ccedd00d2d78e6",
+      "devices": "4,5,6,7",
+      "role": "consumer",
+      "matches_manifest": true
+    },
+    "8100": {
+      "pid": 1224355,
+      "experiment_hooks": false,
+      "boot": "8709a97e841330fbb3ccedd00d2d78e6",
+      "devices": "0,1,2,3",
+      "role": "producer",
+      "matches_manifest": true
+    },
+    "8102": {
+      "pid": 1234279,
+      "experiment_hooks": false
+    }
+  },
+  "state": {
+    "pools": {
+      "bw8": {
+        "ready": true,
+        "checked": 1798713266.1092424,
+        "retry": 0,
+        "epoch": 0,
+        "reason": "",
+        "active": 0,
+        "cold": 0,
+        "work": 0,
+        "drain": false,
+        "lane": "any",
+        "profile": "interactive",
+        "slots": 4,
+        "guarded_ppd_tokens": 1024,
+        "mtp_tokens": 1,
+        "mooncake": true,
+        "prefix_protection": true
+      }
+    },
+    "sessions": 23,
+    "counters": {
+      "up": 1,
+      "accepted_short": 16,
+      "completed": 35,
+      "accepted_cold": 8,
+      "accepted_warm": 11
+    },
+    "pid": 1234281,
+    "config_error": false,
+    "ready": true
+  },
+  "shards": [
+    [
+      0,
+      40000896,
+      384,
+      3
+    ],
+    [
+      1,
+      40000896,
+      384,
+      3
+    ],
+    [
+      2,
+      40000896,
+      384,
+      3
+    ],
+    [
+      3,
+      40000896,
+      384,
+      3
+    ]
+  ],
+  "published": 35,
+  "released": 35,
+  "pending": []
+}

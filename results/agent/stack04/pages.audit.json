@@ -1,0 +1,52 @@
+[
+ {
+  "case": "cold",
+  "tid": "a50d4ebbbf1654f9cb5ace099f101cfe6",
+  "rank": 0,
+  "prompt": 3167,
+  "p_local": 0,
+  "d_local": 0,
+  "p_steps": [
+   1584,
+   528,
+   528,
+   526
+  ],
+  "bytes": 138620224,
+  "graph": true,
+  "released": true
+ },
+ {
+  "case": "warm",
+  "tid": "a32fb2a1e1d2c4168ae5d0176e22acfff",
+  "rank": 0,
+  "prompt": 3176,
+  "p_local": 2112,
+  "d_local": 2112,
+  "p_steps": [
+   528,
+   528,
+   7
+  ],
+  "bytes": 89762624,
+  "graph": true,
+  "released": true
+ },
+ {
+  "case": "rewrite",
+  "tid": "a9feba3d6c9974e15a556efafc5e8a4f5",
+  "rank": 0,
+  "prompt": 3167,
+  "p_local": 0,
+  "d_local": 0,
+  "p_steps": [
+   1584,
+   528,
+   528,
+   526
+  ],
+  "bytes": 138620224,
+  "graph": true,
+  "released": true
+ }
+]
