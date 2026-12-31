@@ -1,0 +1,4 @@
+--max-num-batched-tokens
+16384
+--compilation-config
+{"cudagraph_mode":"full_and_piecewise","cudagraph_capture_sizes":[1,2,4,8,12,16,20,24,28,32,40,48,56,64,96,128,160,192,256,320,384,448,512,528,640,768,896,1024,1056,1280,1584,2112]}

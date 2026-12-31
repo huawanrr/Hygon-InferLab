@@ -1,0 +1,2 @@
+--compilation-config
+{"cudagraph_mode":"full_decode_only","pass_config":{"enable_sp":true,"sp_min_token_num":1024}}

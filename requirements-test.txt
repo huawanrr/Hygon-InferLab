@@ -1,0 +1,5 @@
+aiohttp==3.14.3
+httpx==0.28.1
+numpy==2.2.5
+pytest==9.1.1
+tokenizers==0.23.2

@@ -1,0 +1,6 @@
+--max-num-batched-tokens
+2112
+--scheduling-policy
+priority
+--long-prefill-token-threshold
+1056
