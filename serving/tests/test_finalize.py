@@ -20,16 +20,21 @@ def test_disconnect_during_commit(tmp_path,capsys,when):
                 return value
             g.call=pause
             request=asyncio.create_task(c.post(CHAT,json=dict(BODY,stream=True),headers={"X-Session":"sid"}))
-            await asyncio.wait_for(entered.wait(),3)
-            if when=="finish":
-                r=await request
-                assert b"[DONE]" in await r.read()
-            else:
-                request.cancel()
+            try:
+                await asyncio.wait_for(entered.wait(),3)
+                if when=="finish":
+                    r=await asyncio.wait_for(request,3)
+                    assert b"[DONE]" in await asyncio.wait_for(r.read(),3)
+                else:
+                    request.cancel()
+                    await asyncio.gather(request,return_exceptions=True)
+                await c.session.close()
+                await asyncio.sleep(.06)
+            finally:
+                go.set()
+                if not request.done():
+                    request.cancel()
                 await asyncio.gather(request,return_exceptions=True)
-            await c.session.close()
-            await asyncio.sleep(.06)
-            go.set()
         state=await g.status()
         assert state["pools"]["a"]["active"]==0
         assert len(v.issues)==len(v.requests)==int(when=="finish")

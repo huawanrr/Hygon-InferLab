@@ -1,6 +1,7 @@
 import asyncio
 from contextlib import asynccontextmanager
 import json
+import time
 
 from aiohttp import web
 from aiohttp.test_utils import TestClient,TestServer
@@ -120,7 +121,7 @@ async def pair(group="a"):
 async def service(d,rows,*,key=None,timeout=2.,lease=4.,recovery=.04,interval=60.,ping=.2):
     cfg=d/"pools.json"
     cfg.write_text(json.dumps(rows))
-    db=Ledger(d/"private"/"ledger.db",lease=lease)
+    db=Ledger(d/"private"/"ledger.db",lease=lease,clock=time.monotonic)
     g=Gateway(cfg,db,token=key,interval=interval,recovery=recovery,read_timeout=timeout,ping=ping)
     async with TestClient(TestServer(g.application(),handler_cancellation=True)) as client:
         yield client,g

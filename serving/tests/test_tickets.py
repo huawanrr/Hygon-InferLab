@@ -1,6 +1,7 @@
 import asyncio
 import json
 import os
+import time
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 import pytest
@@ -13,7 +14,7 @@ from serving.tickets import Ticket,TicketControl,CANCEL
 
 @pytest.mark.parametrize("n",[1,16,17,35,527,528,544,545])
 def test_no_invented_page_on_short_history(tmp_path,n):
-    db=Ledger(tmp_path/"state")
+    db=Ledger(tmp_path/"state",clock=time.monotonic)
     p=Pair("local","http://127.0.0.1:8111")
     db.mark(p.key,True,instance="boot")
     ids=[5]*n
